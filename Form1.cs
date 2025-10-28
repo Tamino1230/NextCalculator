@@ -57,7 +57,7 @@ namespace NextCalculator
         private void Operator_Click(object sender, EventArgs e)
         {
             Button btn = (Button)sender;
-               
+            
             try
             {
                 firstNumber = double.Parse(displayTextBox.Text, CultureInfo.InvariantCulture);
@@ -74,7 +74,7 @@ namespace NextCalculator
 
         private void Equals_Click(object sender, EventArgs e)
         {
-            if (displayTextBox.Text.StartsWith("Result:"))
+            if (displayTextBox.Text.StartsWith("Result:") || displayTextBox.Text.StartsWith("Division"))
             {
                 return;
             }

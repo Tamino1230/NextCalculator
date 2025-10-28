@@ -413,6 +413,8 @@
             this.Controls.Add(this.button1);
             this.Controls.Add(this.displayTextBox);
             this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
+            this.MaximumSize = new System.Drawing.Size(450, 525);
+            this.MinimumSize = new System.Drawing.Size(450, 525);
             this.Name = "Form1";
             this.Text = "THE (fantastic) NextCalculator";
             this.Load += new System.EventHandler(this.Form1_Load);
