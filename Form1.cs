@@ -2,16 +2,33 @@
 using System.Drawing;
 using System.Drawing.Drawing2D;
 using System.Globalization;
+using System.Reflection;
 using System.Windows.Forms;
 
 namespace NextCalculator
 {
     public partial class Form1 : Form
     {
+        // Fix for CS8370: Use array initializer instead of collection expression
+        public string[] alphabet = new string[] { "a", "b", "c", "d", "e", "f", "g", "h", "i", "j", "k", "l", "m", "n", "o", "p", "q", "r", "s", "t", "u", "v", "w", "x", "y", "z" };
+
+
         // visual calculator
         public void SetVisualCalculation(string num1, string operation, string num2)
         {
             displayVisualCalculation.Text = $"Current Calculation: {(num1)} {operation} {num2}";
+        }
+
+        public bool CheckIfHasCharacters(string s)
+        {
+            foreach (string c in alphabet)
+            {
+                if (s.Contains(c))
+                {
+                    return true;
+                }
+            }
+            return false;
         }
 
         public double Flip(double value)
@@ -74,7 +91,7 @@ namespace NextCalculator
 
         private void Equals_Click(object sender, EventArgs e)
         {
-            if (displayTextBox.Text.StartsWith("Result:") || displayTextBox.Text.StartsWith("Division"))
+            if (CheckIfHasCharacters(displayTextBox.Text))
             {
                 return;
             }
